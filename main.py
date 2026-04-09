@@ -93,10 +93,7 @@ def main() -> None:
         w = graph.get(u, {}).get(v, "?")
         print(f"   {u} ──[{w}]──▶ {v}")
 
-    _section("Total combined cost")
-    print(f"   {result['total_cost']}")
 
-    print("\n" + "═" * 60 + "\n")
 
 
 if __name__ == "__main__":
