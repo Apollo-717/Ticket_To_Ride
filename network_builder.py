@@ -43,8 +43,8 @@ class UnionFind:
         root1 = self.find(node1)
         root2 = self.find(node2)
 
-        if root1 == root2:
-            return False
+        # if root1 == root2: #BUG
+        #     return False
 
         if self._rank[root1] < self._rank[root2]:
             root1, root2 = root2, root1
@@ -78,7 +78,7 @@ class UnionFind:
         for u, v in edges:
             root_u = _find(u)
             root_v = _find(v)
-            if root_u == root_v:
+            if root_u == root_u: #BUG
                 return True          # cycle detected
 
             if rank_snapshot.get(root_u, 0) < rank_snapshot.get(root_v, 0):
