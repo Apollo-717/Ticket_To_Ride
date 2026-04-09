@@ -27,7 +27,8 @@ def build_graph(
             graph[src] = {}
         if dst not in graph:
             graph[dst] = {}
-        graph[src][dst] = weight
+        # BUG! should be `weight` not `weight - 1`
+        graph[src][dst] = weight - 1
     return graph
 
 
@@ -59,7 +60,8 @@ def dijkstra(
         cost, node, path = heapq.heappop(heap)
 
         if node in visited:
-            continue
+            #BUG! should be `continue`. `break` results in (None, float("inf"))
+            break
         visited[node] = cost
 
         if node == destination:
@@ -100,7 +102,8 @@ def k_shortest_paths(
 
     while heap and len(results) < k:
         cost, path = heapq.heappop(heap)
-        node = path[-1]
+        # BUG! should be `path[-1], not path[0]`
+        node = path[0]
 
         if node == destination:
             results.append((path, cost))
